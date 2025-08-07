@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/rag.py">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/rag.py" />
+              <option name="updatedContent" value="import pdfplumber&#10;from typing import BinaryIO&#10;&#10;def extract_pdf_text(file: BinaryIO) -&gt; str:&#10;    &quot;&quot;&quot;&#10;    Extract all text from a PDF file.&#10;    Args:&#10;        file (BinaryIO): PDF file object&#10;    Returns:&#10;        str: Extracted text&#10;    &quot;&quot;&quot;&#10;    text = &quot;&quot;&#10;    with pdfplumber.open(file) as pdf:&#10;        for page in pdf.pages:&#10;            text += page.extract_text() or &quot;&quot;&#10;    return text&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/readme.md">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/readme.md" />
+              <option name="updatedContent" value="# MCP-Use Bookshelf API&#10;&#10;A prototype FastAPI service for managing a bookshelf using MCP agent integration. Supports querying books and uploading PDFs to add new books, all via a simple API.&#10;&#10;## Features&#10;- Query your book list using natural language&#10;- Upload a PDF to extract book data and add to your bookshelf&#10;- All logic handled via MCP agent and tools&#10;&#10;## Quick Start&#10;&#10;### Requirements&#10;- Python 3.11+&#10;- Install dependencies:&#10;&#10;```bash&#10;pip install -r requirements.txt&#10;```&#10;&#10;### Running the API&#10;&#10;```bash&#10;uvicorn api:app --reload&#10;```&#10;&#10;## API Endpoints&#10;&#10;### 1. Query Books&#10;- **POST** `/ask`&#10;- **Body:**&#10;  ```json&#10;  { &quot;query&quot;: &quot;List all books&quot; }&#10;  ```&#10;- **Response:**&#10;  ```json&#10;  {&#10;    &quot;status&quot;: &quot;success&quot;,&#10;    &quot;result&quot;: {&#10;      &quot;command&quot;: &quot;list-books&quot;,&#10;      &quot;books&quot;: [ ... ]&#10;    }&#10;  }&#10;  ```&#10;&#10;### 2. Upload PDF and Query&#10;- **POST** `/ask-with-file`&#10;- **Body:**&#10;  - `file`: PDF document (multipart/form-data)&#10;  - `query`: prompt string&#10;- **Response:**&#10;  ```json&#10;  {&#10;    &quot;status&quot;: &quot;success&quot;,&#10;    &quot;result&quot;: {&#10;      &quot;command&quot;: &quot;add-book&quot;,&#10;      &quot;books&quot;: [ ... ]&#10;    }&#10;  }&#10;  ```&#10;&#10;## Notes&#10;- No authentication (prototype only)&#10;- Intended for developer use and prototyping&#10;&#10;## Project Structure&#10;- `api.py`: FastAPI app and endpoints&#10;- `agents/`: MCP agent logic&#10;- `services/`: Business logic (e.g., bookshelf)&#10;- `utils/`: Utilities (e.g., PDF extraction)&#10;&#10;## License&#10;MIT&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
